@@ -1,0 +1,43 @@
+---
+emoji: ⚖️
+layout: post
+title: Boditrax Reader
+category: Random
+description: Drop your Boditrax CSV export and see every body composition metric charted over the years.
+---
+
+<link rel="stylesheet" href="boditrax.css" />
+
+<p>
+  <a href="https://bodytrax.com/">Boditrax</a> lets you export your whole scan history as a CSV.
+  Drop it below and this page turns it into charts: weight, fat, muscle, water, segmental balance
+  and every score, plotted across every year you have been scanned.
+</p>
+
+<p class="privacy-note">
+  🔒 Nothing leaves your browser. The file is parsed locally with JavaScript, there is no upload and
+  no server.
+</p>
+
+<div id="bt-app">
+  <div
+    id="bt-drop"
+    class="dropzone"
+    tabindex="0"
+    role="button"
+    aria-label="Choose or drop a Boditrax CSV export"
+  >
+    <div class="dropzone-icon" aria-hidden="true">📄</div>
+    <strong class="dropzone-title">Drop your Boditrax export here</strong>
+    <span class="dropzone-sub"
+      >or click to choose a file &middot; <code>BoditraxAccount_*.csv</code></span
+    >
+    <p id="bt-error" class="dropzone-error" role="alert" hidden></p>
+  </div>
+  <input type="file" id="bt-file" accept=".csv,text/csv" hidden />
+
+  <section id="bt-report" hidden></section>
+</div>
+
+<script src="{{ '/assets/js/chart.umd.js' | relative_url }}"></script>
+<script src="boditrax.js"></script>
