@@ -12,10 +12,7 @@ plugins:
   - jekyll-archives
 search: true
 
-markdown: CommonMarkGhPages
-commonmark:
-  options: [ "UNSAFE", "SMART", "FOOTNOTES" ]
-  extensions: [ "strikethrough", "autolink", "table" ]
+markdown: CommonMarkRouge
 
 highlighter: rouge
 
