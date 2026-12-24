@@ -41,6 +41,7 @@
     <footer>
         <div>Xavier Delamotte’s Blog <a href="https://xade.eu/">xade.eu</a></div>
         <a href="https://github.com/x4d3/blog/blob/master/{{ page.path }}">💻 Source</a>
+        <div>Built {{ site.time | date: "%-d %b %Y %H:%M %Z" }} from <a href="https://github.com/x4d3/blog/commit/{{ site.commit }}">{{ site.commit | slice: 0, 7 }}</a></div>
     </footer>
 </body>
 </html>
