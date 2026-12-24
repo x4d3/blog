@@ -1,0 +1,96 @@
+---
+emoji: 📯
+layout: post
+title: Horn Hero
+category: Music
+description: Sight-read notes or leap by intervals on your horn and score points for pitch accuracy, or play freely and watch your notes scroll by.
+---
+<link rel="stylesheet" href="horn-hero.css">
+<script src='{{ "/assets/js/vexflow.js" | relative_url }}'></script>
+<script type="module" src="horn-hero.js"></script>
+
+<div id="game-wrap">
+
+  <!-- Settings available on every screen -->
+  <div class="option-row">
+    <label for="transpose-select">Notes written for</label>
+    <select id="transpose-select">
+      <option value="7" selected>Horn in F</option>
+      <option value="0">Concert pitch</option>
+      <option value="2">Trumpet / clarinet in B♭</option>
+      <option value="9">Alto sax in E♭</option>
+    </select>
+  </div>
+
+  <!-- Idle -->
+  <div id="idle-screen" class="screen active">
+    <p id="idle-desc">
+      <strong>Notes:</strong> play the displayed note.<br>
+      <strong>Intervals:</strong> hold the displayed note, then leap by the requested interval: a third, a fourth, an octave…<br>
+      <strong>Playground:</strong> play freely and watch the notes you play scroll by.<br>
+      The line shows your pitch over the last few seconds.
+    </p>
+    <div class="choice-row" data-choice="mode">
+      <button class="diff-btn selected" data-value="notes">Notes</button>
+      <button class="diff-btn"          data-value="intervals">Intervals</button>
+      <button class="diff-btn"          data-value="playground">Playground</button>
+    </div>
+    <div class="choice-row" data-choice="difficulty" id="difficulty-row">
+      <button class="diff-btn selected" data-value="easy">Easy</button>
+      <button class="diff-btn"          data-value="medium">Medium</button>
+      <button class="diff-btn"          data-value="hard">Hard</button>
+    </div>
+    <div class="option-row hidden" id="show-target-row">
+      <input type="checkbox" id="show-target">
+      <label for="show-target">Show the target note</label>
+    </div>
+    <div id="error-msg"></div>
+    <button class="action-btn" id="start-btn">Start game</button>
+  </div>
+
+  <!-- Game -->
+  <div id="game-screen" class="screen">
+    <div id="progress" class="game-only">Round <span id="round-num">1</span> / 10</div>
+    <div id="score-display" class="game-only">Score: <span id="score">0</span></div>
+    <div id="challenge" class="game-only"></div>
+
+    <div id="timer-wrap" class="game-only">
+      <div id="timer-label"><span id="timer-name"></span><span id="timer-secs"></span></div>
+      <div id="timer-track"><div id="timer-bar"></div></div>
+    </div>
+
+    <div id="tempo-wrap" class="playground-only">
+      <span id="pulse"></span>
+      <span>♩ =</span>
+      <span id="tempo-display" title="Click to edit" contenteditable="false">60</span>
+      <span id="tempo-label">BPM</span>
+      <button id="tap-btn">Tap</button>
+    </div>
+
+    <div id="vex-wrap">
+      <div id="vex" class="game-only"></div>
+      <canvas id="stave-canvas" class="playground-only"></canvas>
+    </div>
+    <div id="note-hint"></div>
+
+    <div id="trace-wrap"><canvas id="trace"></canvas></div>
+    <div id="pitch-readout"></div>
+    <div id="mic-track"><div id="mic-bar"></div></div>
+
+    <div id="feedback" class="game-only"></div>
+    <div id="cents-result" class="game-only"></div>
+    <button id="skip-btn" class="game-only">Skip</button>
+    <button class="action-btn playground-only" id="stop-btn">Stop</button>
+    <button class="action-btn playground-only hidden" id="save-capture-btn">Save capture</button>
+  </div>
+
+  <!-- Results -->
+  <div id="results-screen" class="screen">
+    <div id="difficulty-label"></div>
+    <div id="final-score"></div>
+    <div id="final-label">points</div>
+    <div id="breakdown"></div>
+    <button class="action-btn" id="restart-btn">Play again</button>
+  </div>
+
+</div>

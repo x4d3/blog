@@ -1,0 +1,327 @@
+/* Horn Hero styles */
+#game-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+  text-align: center;
+}
+
+/* ── Screens ── */
+.screen { width: 100%; display: none; flex-direction: column; align-items: center; }
+.screen.active { display: flex; }
+
+/* ── Idle ── */
+#idle-desc {
+  font-size: 15px;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+/* ── Game ── */
+#progress {
+  font-size: 13px;
+  color: var(--text-light);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+#score-display {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+#vex-wrap {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 0 0;
+  margin-bottom: 4px;
+  overflow: hidden;
+}
+
+#vex { width: 100%; }
+
+#note-hint {
+  font-size: 12px;
+  color: var(--text-light);
+  margin: 2px 0 12px;
+}
+
+/* timer bar */
+#timer-wrap {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+#timer-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+#timer-secs {
+  font-weight: 700;
+  color: var(--text);
+}
+
+#timer-track {
+  width: 100%;
+  height: 10px;
+  background: var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+#timer-bar {
+  height: 100%;
+  width: 100%;
+  background: #27ae60;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+/* mic level */
+#mic-track {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+#mic-bar {
+  height: 100%;
+  width: 0%;
+  background: #27ae60;
+  border-radius: 2px;
+  transition: width 0.05s;
+}
+
+#feedback {
+  font-size: 28px;
+  font-weight: bold;
+  min-height: 38px;
+  margin-bottom: 6px;
+}
+
+#feedback.perfect  { color: #27ae60; }
+#feedback.good     { color: #2ecc71; }
+#feedback.close    { color: #f39c12; }
+#feedback.wrong    { color: #e74c3c; }
+#feedback.timeout  { color: var(--text-light); }
+#feedback.ready    { color: var(--text-light); font-style: italic; letter-spacing: 1px; }
+
+#cents-result {
+  font-size: 14px;
+  color: var(--text-light);
+  min-height: 20px;
+  margin-bottom: 12px;
+}
+
+/* ── Results ── */
+#final-score {
+  font-size: 52px;
+  font-weight: bold;
+  line-height: 1;
+  margin: 8px 0 4px;
+}
+
+#final-label {
+  font-size: 14px;
+  color: var(--text-light);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+#breakdown {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+#breakdown b { color: var(--text); }
+
+/* ── Shared button ── */
+.action-btn {
+  font-size: 20px;
+  padding: 12px 44px;
+  background: #e74c3c !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 8px 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.action-btn:hover  { background: #c0392b !important; }
+.action-btn:active { background: #a93226 !important; }
+
+#error-msg {
+  color: #e74c3c;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.choice-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.diff-btn {
+  padding: 6px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--accent-bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 14px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.diff-btn:hover { filter: brightness(0.92) !important; }
+.diff-btn.selected {
+  background: #e74c3c !important;
+  color: #fff !important;
+  border-color: #e74c3c !important;
+}
+
+#difficulty-label {
+  font-size: 12px;
+  color: var(--text-light);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+/* ── Pitch trace and options ── */
+#challenge {
+  font-size: 20px;
+  min-height: 30px;
+  margin-bottom: 10px;
+}
+
+#timer-bar.hold { background: #3498db; }
+
+#trace-wrap {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+#trace {
+  display: block;
+  width: 100%;
+  height: 220px;
+}
+
+#pitch-readout {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-light);
+  min-height: 20px;
+  margin-bottom: 10px;
+}
+
+.option-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.option-row select,
+.option-row input { width: auto; margin: 0; }
+
+#game-wrap .hidden { display: none; }
+
+#stave-canvas { display: block; }
+
+/* Playground tempo: click the number to edit it, like the metronome */
+#tempo-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: var(--text-light);
+}
+
+#pulse {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  align-self: center;
+  background: var(--border);
+  opacity: 0.25;
+}
+
+#pulse.on { opacity: 1; }
+#pulse.downbeat { background: #e74c3c; }
+
+#tempo-display {
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: text;
+  border-radius: 6px;
+  padding: 2px 8px;
+  min-width: 3ch;
+  color: var(--text);
+  transition: background 0.15s;
+}
+
+#tempo-display:hover { background: var(--accent-bg); }
+#tempo-display[contenteditable="true"] { background: var(--accent-bg); outline: 2px solid #e74c3c; }
+
+#tempo-label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+#tap-btn {
+  font-size: 13px;
+  padding: 4px 16px;
+  margin: 0 0 0 6px;
+  background: var(--accent-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  touch-action: manipulation;
+}
+
+/* Playground has no rounds: hide the game elements, show its own */
+#game-screen.playground .game-only,
+#game-screen:not(.playground) .playground-only { display: none; }
+
+#skip-btn {
+  font-size: 13px;
+  padding: 4px 16px;
+  background: var(--accent-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
